@@ -1,0 +1,11 @@
+# PostgreSQL con catalogo y los scripts de flags ya aplicados.
+services:
+  catalogo:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: catalogo
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
